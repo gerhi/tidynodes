@@ -13,7 +13,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/gerhi/tidynodes/blob/master/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/gerhi/tidynodes/blob/v0.1.0/DESCRIPTION)
 
 Hirschfeld G (2026). *tidynodes: Node-Based Workflow Diagrams for Tidy R
 Code*. R package version 0.1.0, <https://github.com/gerhi/tidynodes>.
