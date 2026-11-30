@@ -1,0 +1,13 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.DS_Store
+docs
+inst/doc
+/doc/
+/Meta/
+*.tar.gz
+tidynodes.Rcheck/
+.httr-oauth
+.quarto

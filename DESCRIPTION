@@ -1,0 +1,49 @@
+Package: tidynodes
+Title: Node-Based Workflow Diagrams for Tidy R Code
+Version: 0.1.0
+Authors@R: c(
+    person("Gerrit", "Hirschfeld", , "gerrit@gerrithirschfeld.de", role = c("aut", "cre")),
+    person("Knut", "Sveidqvist", role = "cph",
+           comment = "Author of the bundled 'mermaid' JavaScript library"),
+    person("Mermaid contributors", role = "cph",
+           comment = "Bundled 'mermaid' JavaScript library, see inst/COPYRIGHTS")
+  )
+Description: Turns 'dplyr' and 'tidyr' pipelines and whole R scripts into
+    node-based workflow diagrams in the style of 'KNIME', rendered with
+    'Mermaid'. Graphs can be built from the code alone or by executing the
+    script step by step, which adds status lights, data dimensions and
+    previews of outputs such as 'ggplot2' plots, 'modelsummary' tables, files
+    written to disk and console output. Special '#@' comments in a script are
+    rendered as captions of the outputs, in the diagram and in the console.
+License: MIT + file LICENSE
+Copyright: See inst/COPYRIGHTS for the bundled 'mermaid' JavaScript library
+    and the libraries it contains.
+URL: https://github.com/gerhi/tidynodes, https://gerhi.github.io/tidynodes/
+BugReports: https://github.com/gerhi/tidynodes/issues
+Depends:
+    R (>= 4.1.0)
+Imports:
+    grDevices,
+    jsonlite,
+    stats,
+    tools,
+    utils
+Suggests:
+    cli,
+    dplyr,
+    flextable,
+    ggplot2,
+    gt,
+    huxtable,
+    knitr,
+    modelsummary,
+    readr,
+    rmarkdown,
+    testthat (>= 3.0.0),
+    tinytable
+VignetteBuilder:
+    knitr
+Config/testthat/edition: 3
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.1

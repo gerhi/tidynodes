@@ -1,0 +1,30 @@
+url: https://gerhi.github.io/tidynodes/
+
+template:
+  bootstrap: 5
+
+reference:
+  - title: Build graphs
+    contents:
+      - tn_graph
+      - tn_pipe
+  - title: View and share
+    contents:
+      - tn_view
+      - tn_report
+      - tn_mermaid
+  - title: Extend
+    contents:
+      - tn_register
+      - tn_handlers
+  - title: Print methods
+    contents:
+      - print.tn_graph
+      - print.tn_mermaid
+
+articles:
+  - title: Articles
+    navbar: ~
+    contents:
+      - tidynodes
+      - articles/extending
