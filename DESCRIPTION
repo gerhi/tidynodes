@@ -1,6 +1,6 @@
 Package: tidynodes
 Title: Node-Based Workflow Diagrams for Tidy R Code
-Version: 0.1.0
+Version: 0.1.0.9000
 Authors@R: c(
     person("Gerrit", "Hirschfeld", , "gerrit@gerrithirschfeld.de", role = c("aut", "cre")),
     person("Knut", "Sveidqvist", role = "cph",
