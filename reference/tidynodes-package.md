@@ -25,11 +25,3 @@ Useful links:
 Authors:
 
 - Gerrit Hirschfeld <gerrit@gerrithirschfeld.de>
-
-Other contributors:
-
-- Knut Sveidqvist (Author of the bundled 'mermaid' JavaScript library)
-  \[copyright holder\]
-
-- Mermaid contributors (Bundled 'mermaid' JavaScript library, see
-  inst/COPYRIGHTS) \[copyright holder\]

@@ -12,7 +12,7 @@ tn_report(
   graph,
   file,
   open = interactive(),
-  mermaid_js = c("bundled", "cdn"),
+  mermaid_js = NULL,
   title = "tidynodes report",
   ...
 )
@@ -37,8 +37,12 @@ tn_report(
 
 - mermaid_js:
 
-  `"bundled"` makes the file self-contained (about 3.5 MB, works
-  offline); `"cdn"` keeps it small but needs internet to display.
+  Where the Mermaid library comes from; see
+  [`tn_view()`](https://gerhi.github.io/tidynodes/reference/tn_view.md).
+  With a local copy (see
+  [`tn_download_mermaid()`](https://gerhi.github.io/tidynodes/reference/tn_download_mermaid.md))
+  the report is self-contained (about 3.5 MB) and works offline; with
+  `"cdn"` it is small but needs internet to display.
 
 - title:
 

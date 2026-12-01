@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">tidynodes</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,9 +34,12 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/gerhi/tidynodes/blob/v0.1.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/gerhi/tidynodes/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="tidynodes-development-version">tidynodes (development version)<a class="anchor" aria-label="anchor" href="#tidynodes-development-version"></a></h2>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="tidynodes-010">tidynodes 0.1.0<a class="anchor" aria-label="anchor" href="#tidynodes-010"></a></h2>
 <ul><li>First version, developed from a prototype.</li>
@@ -48,11 +51,13 @@
 <code>#@</code> comments caption outputs in the diagram, in reports and in the console.</li>
 <li>Output previews for ‘ggplot2’ plots, tables (‘modelsummary’/‘tinytable’, ‘gt’, ‘kableExtra’, ‘flextable’, ‘huxtable’), base R graphics, files written to disk and console output.</li>
 <li>
-<code><a href="../reference/tn_view.html">tn_view()</a></code>, <code><a href="../reference/tn_report.html">tn_report()</a></code> and <code><a href="../reference/tn_mermaid.html">tn_mermaid()</a></code> render graphs. Mermaid 11.16.1 is bundled so that diagrams work offline.</li>
+<code><a href="../reference/tn_view.html">tn_view()</a></code>, <code><a href="../reference/tn_report.html">tn_report()</a></code> and <code><a href="../reference/tn_mermaid.html">tn_mermaid()</a></code> render graphs.</li>
+<li>Mermaid is loaded from the jsDelivr CDN; tn_download_mermaid() stores a local copy for offline use and self-contained reports</li>
 <li>
 <code><a href="../reference/tn_register.html">tn_register()</a></code> and the <code>tidynodes.handlers</code> option extend the package.</li>
 </ul></div>
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

@@ -1,5 +1,7 @@
 # Changelog
 
+## tidynodes (development version)
+
 ## tidynodes 0.1.0
 
 - First version, developed from a prototype.
@@ -18,7 +20,8 @@
   [`tn_report()`](https://gerhi.github.io/tidynodes/reference/tn_report.md)
   and
   [`tn_mermaid()`](https://gerhi.github.io/tidynodes/reference/tn_mermaid.md)
-  render graphs. Mermaid 11.16.1 is bundled so that diagrams work
-  offline.
+  render graphs.
+- Mermaid is loaded from the jsDelivr CDN; tn_download_mermaid() stores
+  a local copy for offline use and self-contained reports
 - [`tn_register()`](https://gerhi.github.io/tidynodes/reference/tn_register.md)
   and the `tidynodes.handlers` option extend the package.

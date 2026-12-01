@@ -167,9 +167,8 @@ When executing, tidynodes recognises
 ## Viewing and sharing
 
 - `tn_view(g)` opens the diagram in the RStudio/Positron viewer.
-- `tn_report(g, "report.html")` writes a self-contained HTML report with
-  the diagram and every output in full. Clicking a preview card jumps to
-  its output.
+- `tn_report(g, "report.html")` writes an HTML report with the diagram
+  and every output in full. Clicking a preview card jumps to its output.
 - `tn_mermaid(g)` returns the Mermaid code, for example to paste into
   <https://mermaid.live>. Use `thumbnails = FALSE` to keep it below
   Mermaid’s default limit of 50,000 characters.
@@ -180,6 +179,17 @@ report <- tn_report(g2, tempfile(fileext = ".html"), open = FALSE, mermaid_js = 
 file.exists(report)
 #> [1] TRUE
 ```
+
+Diagrams are drawn by the ‘Mermaid’ JavaScript library, which is loaded
+from the internet when a diagram is shown. To work offline, download it
+once with
+[`tn_download_mermaid()`](https://gerhi.github.io/tidynodes/reference/tn_download_mermaid.md).
+From then on,
+[`tn_view()`](https://gerhi.github.io/tidynodes/reference/tn_view.md)
+and
+[`tn_report()`](https://gerhi.github.io/tidynodes/reference/tn_report.md)
+embed this copy, and reports become self-contained files that open
+without an internet connection.
 
 ## Single pipelines
 

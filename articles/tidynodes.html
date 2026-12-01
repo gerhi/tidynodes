@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">tidynodes</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -59,7 +59,7 @@
       <h1>Getting started with tidynodes</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/gerhi/tidynodes/blob/v0.1.0/vignettes/tidynodes.Rmd" class="external-link"><code>vignettes/tidynodes.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/gerhi/tidynodes/blob/master/vignettes/tidynodes.Rmd" class="external-link"><code>vignettes/tidynodes.Rmd</code></a></small>
       <div class="d-none name"><code>tidynodes.Rmd</code></div>
     </div>
 
@@ -217,9 +217,9 @@ to choose another comment prefix.</p>
 <code>tn_view(g)</code> opens the diagram in the RStudio/Positron
 viewer.</li>
 <li>
-<code>tn_report(g, "report.html")</code> writes a self-contained
-HTML report with the diagram and every output in full. Clicking a
-preview card jumps to its output.</li>
+<code>tn_report(g, "report.html")</code> writes an HTML report with
+the diagram and every output in full. Clicking a preview card jumps to
+its output.</li>
 <li>
 <code>tn_mermaid(g)</code> returns the Mermaid code, for example to
 paste into <a href="https://mermaid.live" class="external-link uri">https://mermaid.live</a>. Use
@@ -230,6 +230,12 @@ of 50,000 characters.</li>
 <code class="sourceCode R"><span><span class="va">report</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/tn_report.html">tn_report</a></span><span class="op">(</span><span class="va">g2</span>, <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".html"</span><span class="op">)</span>, open <span class="op">=</span> <span class="cn">FALSE</span>, mermaid_js <span class="op">=</span> <span class="st">"cdn"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/files.html" class="external-link">file.exists</a></span><span class="op">(</span><span class="va">report</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+<p>Diagrams are drawn by the ‘Mermaid’ JavaScript library, which is
+loaded from the internet when a diagram is shown. To work offline,
+download it once with <code><a href="../reference/tn_download_mermaid.html">tn_download_mermaid()</a></code>. From then on,
+<code><a href="../reference/tn_view.html">tn_view()</a></code> and <code><a href="../reference/tn_report.html">tn_report()</a></code> embed this copy, and
+reports become self-contained files that open without an internet
+connection.</p>
 </div>
 <div class="section level2">
 <h2 id="single-pipelines">Single pipelines<a class="anchor" aria-label="anchor" href="#single-pipelines"></a>

@@ -15,6 +15,8 @@
   : Write an HTML report
 - [`tn_mermaid()`](https://gerhi.github.io/tidynodes/reference/tn_mermaid.md)
   : Mermaid code for a graph
+- [`tn_download_mermaid()`](https://gerhi.github.io/tidynodes/reference/tn_download_mermaid.md)
+  : Download Mermaid for offline use
 
 ## Extend
 

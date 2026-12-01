@@ -6,7 +6,7 @@ when no viewer is available.
 ## Usage
 
 ``` r
-tn_view(graph, mermaid_js = c("bundled", "cdn"), ...)
+tn_view(graph, mermaid_js = NULL, ...)
 ```
 
 ## Arguments
@@ -20,9 +20,13 @@ tn_view(graph, mermaid_js = c("bundled", "cdn"), ...)
 
 - mermaid_js:
 
-  Where the Mermaid library comes from: `"bundled"` (the copy shipped
-  with the package; works offline) or `"cdn"` (loaded from jsdelivr;
-  needs internet).
+  Where the Mermaid library comes from. `NULL` (default): the copy saved
+  by
+  [`tn_download_mermaid()`](https://gerhi.github.io/tidynodes/reference/tn_download_mermaid.md)
+  if there is one, otherwise the jsDelivr CDN (needs internet). Can also
+  be `"cdn"`, the path of a local `mermaid.min.js` file (embedded into
+  the page) or the URL of one. The default can be changed with
+  `options(tidynodes.mermaid_js = ...)`.
 
 - ...:
 

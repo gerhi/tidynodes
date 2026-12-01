@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">tidynodes</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -74,12 +74,16 @@
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"gerhi/tidynodes"</span>, build_vignettes <span class="op">=</span> <span class="cn">TRUE</span>, dependencies <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/vignette.html" class="external-link">vignette</a></span><span class="op">(</span><span class="st">"tidynodes"</span><span class="op">)</span></span></code></pre></div>
 <p>The guide is also available on the <a href="https://gerhi.github.io/tidynodes/articles/tidynodes.html">package website</a>.</p>
-<p><strong>Requirements:</strong> R 4.1 or newer. tidynodes itself only needs the <a href="https://cran.r-project.org/package=jsonlite" class="external-link">jsonlite</a> package. Previews of plots and tables use the packages your scripts already use (e.g. ggplot2, modelsummary). The Mermaid library is bundled, so diagrams also work offline.</p>
+<p><strong>Requirements:</strong> R 4.1 or newer. tidynodes itself only needs the <a href="https://cran.r-project.org/package=jsonlite" class="external-link">jsonlite</a> package. Previews of plots and tables use the packages your scripts already use (e.g. ggplot2, modelsummary).</p>
+<p><strong>Offline use:</strong> diagrams are drawn by the Mermaid JavaScript library, which is loaded from the internet when you view a diagram. To work offline, download it once:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">tidynodes</span><span class="fu">::</span><span class="fu"><a href="reference/tn_download_mermaid.html">tn_download_mermaid</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p>From then on, diagrams use this copy, and reports are self-contained files.</p>
 </div>
 <div class="section level2">
 <h2 id="quick-start">Quick start<a class="anchor" aria-label="anchor" href="#quick-start"></a>
 </h2>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/gerhi/tidynodes" class="external-link">tidynodes</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># the example script that comes with the package</span></span>
@@ -89,7 +93,7 @@
 <span><span class="va">g</span>                       <span class="co"># table of nodes</span></span>
 <span><span class="fu"><a href="reference/tn_view.html">tn_view</a></span><span class="op">(</span><span class="va">g</span><span class="op">)</span>              <span class="co"># diagram in the RStudio/Positron viewer</span></span></code></pre></div>
 <p>For your own scripts:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/tn_graph.html">tn_graph</a></span><span class="op">(</span><span class="st">"my_analysis.R"</span><span class="op">)</span>                   <span class="co"># without running the code</span></span>
 <span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/tn_graph.html">tn_graph</a></span><span class="op">(</span><span class="st">"my_analysis.R"</span>, execute <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>   <span class="co"># runs the script step by step</span></span>
 <span><span class="fu"><a href="reference/tn_report.html">tn_report</a></span><span class="op">(</span><span class="va">g</span>, <span class="st">"my_analysis_report.html"</span><span class="op">)</span>          <span class="co"># diagram + all outputs as HTML</span></span></code></pre></div>
@@ -115,7 +119,7 @@
 <li>on their own line above a statement, they caption that statement’s output;</li>
 <li>inside a pipeline or at the end of a line, they belong to that step.</li>
 </ul>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">#@ Figure 1: Mean sepal length by species</span></span>
 <span><span class="va">flowers</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">Species</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -136,7 +140,7 @@ lm(formula = Sepal.Length ~ Petal.Length + Species, data = flowers)
 ── Cleaned data for the app ───────────────────────── n11 · File Writer ──
   [file] flowers_clean.csv (… kB)</code></pre>
 <p>This also works from a terminal:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'tidynodes::tn_report(tidynodes::tn_graph("analysis.R", execute = TRUE), "report.html")'</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'tidynodes::tn_report(tidynodes::tn_graph("analysis.R", execute = TRUE), "report.html")'</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="outputs">Outputs<a class="anchor" aria-label="anchor" href="#outputs"></a>
@@ -160,12 +164,12 @@ lm(formula = Sepal.Length ~ Petal.Length + Species, data = flowers)
 <li>
 <code>tn_view(g)</code> opens the diagram in the RStudio/Positron viewer.</li>
 <li>
-<code>tn_report(g, "report.html")</code> writes a self-contained HTML file: the diagram on top and every output in full below it, each headed by its <code>#@</code> comment. Clicking a preview card jumps to the output.</li>
+<code>tn_report(g, "report.html")</code> writes an HTML file: the diagram on top and every output in full below it, each headed by its <code>#@</code> comment. Clicking a preview card jumps to the output. After <code><a href="reference/tn_download_mermaid.html">tn_download_mermaid()</a></code>, the report is self-contained and also opens offline.</li>
 <li>
 <code>tn_mermaid(g)</code> returns the Mermaid code, e.g. for <a href="https://mermaid.live" class="external-link uri">https://mermaid.live</a>. Use <code>tn_mermaid(g, thumbnails = FALSE)</code> for portable code: Mermaid refuses code longer than 50,000 characters by default.</li>
 </ul>
 <p>Single pipelines work the same way with <code><a href="reference/tn_pipe.html">tn_pipe()</a></code>:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/tn_pipe.html">tn_pipe</a></span><span class="op">(</span><span class="va">mtcars</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">&gt;</span> <span class="fl">25</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span>, execute <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="reference/tn_view.html">tn_view</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -200,7 +204,7 @@ lm(formula = Sepal.Length ~ Petal.Length + Species, data = flowers)
 <h2 id="acknowledgements">Acknowledgements<a class="anchor" aria-label="anchor" href="#acknowledgements"></a>
 </h2>
 <p>KNIME® is a registered trademark of KNIME AG. tidynodes is an independent project and is not affiliated with or endorsed by KNIME AG.</p>
-<p>tidynodes bundles <a href="https://github.com/mermaid-js/mermaid" class="external-link">Mermaid</a> (MIT licence) so that diagrams also work offline.</p>
+<p>Diagrams are drawn with <a href="https://github.com/mermaid-js/mermaid" class="external-link">Mermaid</a> (MIT licence), loaded from <a href="https://www.jsdelivr.com" class="external-link">jsDelivr</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="code-of-conduct">Code of Conduct<a class="anchor" aria-label="anchor" href="#code-of-conduct"></a>
@@ -243,7 +247,6 @@ lm(formula = Sepal.Length ~ Petal.Length + Species, data = flowers)
 <h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
 <li>Gerrit Hirschfeld <br><small class="roles"> Author, maintainer </small>   </li>
-<li><a href="authors.html">More about authors...</a></li>
 </ul>
 </div>
 
