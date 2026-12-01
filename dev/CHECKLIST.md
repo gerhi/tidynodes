@@ -39,6 +39,9 @@ Run `dev/release.R` step by step. Before submitting:
 - [ ] Checks clean on win-builder, mac-builder and R-hub.
 - [ ] `cran-comments.md` updated with the actual results.
 
-## Updating the bundled Mermaid
+## Updating the Mermaid version
 
-See `tools/js-src/README.md`.
+1. Change `.mermaid_version` in `R/view.R`.
+2. Look at a few diagrams and reports in the browser (styling relies on
+   Mermaid's HTML labels), with and without `tn_download_mermaid()`.
+3. Mention the new version in `NEWS.md`.

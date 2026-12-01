@@ -35,7 +35,17 @@ The guide is also available on the [package website](https://gerhi.github.io/tid
 **Requirements:** R 4.1 or newer. tidynodes itself only needs the
 [jsonlite](https://cran.r-project.org/package=jsonlite) package. Previews of
 plots and tables use the packages your scripts already use (e.g. ggplot2,
-modelsummary). The Mermaid library is bundled, so diagrams also work offline.
+modelsummary).
+
+**Offline use:** diagrams are drawn by the Mermaid JavaScript library, which
+is loaded from the internet when you view a diagram. To work offline, download
+it once:
+
+``` r
+tidynodes::tn_download_mermaid()
+```
+
+From then on, diagrams use this copy, and reports are self-contained files.
 
 ## Quick start
 
@@ -134,9 +144,10 @@ With `execute = TRUE`, tidynodes recognises
 ## Viewing and sharing
 
 * `tn_view(g)` opens the diagram in the RStudio/Positron viewer.
-* `tn_report(g, "report.html")` writes a self-contained HTML file: the diagram
-  on top and every output in full below it, each headed by its `#@` comment.
-  Clicking a preview card jumps to the output.
+* `tn_report(g, "report.html")` writes an HTML file: the diagram on top and
+  every output in full below it, each headed by its `#@` comment. Clicking a
+  preview card jumps to the output. After `tn_download_mermaid()`, the report
+  is self-contained and also opens offline.
 * `tn_mermaid(g)` returns the Mermaid code, e.g. for <https://mermaid.live>.
   Use `tn_mermaid(g, thumbnails = FALSE)` for portable code: Mermaid refuses
   code longer than 50,000 characters by default.
@@ -188,8 +199,8 @@ draws graphs from R.
 KNIME® is a registered trademark of KNIME AG. tidynodes is an independent
 project and is not affiliated with or endorsed by KNIME AG.
 
-tidynodes bundles [Mermaid](https://github.com/mermaid-js/mermaid) (MIT
-licence) so that diagrams also work offline.
+Diagrams are drawn with [Mermaid](https://github.com/mermaid-js/mermaid)
+(MIT licence), loaded from [jsDelivr](https://www.jsdelivr.com).
 
 ## Code of Conduct
 

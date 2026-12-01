@@ -4,14 +4,16 @@
 \alias{tn_view}
 \title{Show a graph in the viewer}
 \usage{
-tn_view(graph, mermaid_js = c("bundled", "cdn"), ...)
+tn_view(graph, mermaid_js = NULL, ...)
 }
 \arguments{
 \item{graph}{A \code{tn_graph} object from \code{\link[=tn_graph]{tn_graph()}} or \code{\link[=tn_pipe]{tn_pipe()}}.}
 
-\item{mermaid_js}{Where the Mermaid library comes from: \code{"bundled"} (the copy
-shipped with the package; works offline) or \code{"cdn"} (loaded from
-jsdelivr; needs internet).}
+\item{mermaid_js}{Where the Mermaid library comes from. \code{NULL} (default):
+the copy saved by \code{\link[=tn_download_mermaid]{tn_download_mermaid()}} if there is one, otherwise the
+jsDelivr CDN (needs internet). Can also be \code{"cdn"}, the path of a local
+\code{mermaid.min.js} file (embedded into the page) or the URL of one. The
+default can be changed with \code{options(tidynodes.mermaid_js = ...)}.}
 
 \item{...}{Passed to \code{\link[=tn_mermaid]{tn_mermaid()}}, e.g. \code{direction = "TB"}.}
 }

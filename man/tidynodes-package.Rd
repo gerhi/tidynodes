@@ -25,11 +25,5 @@ Authors:
   \item Gerrit Hirschfeld \email{gerrit@gerrithirschfeld.de}
 }
 
-Other contributors:
-\itemize{
-  \item Knut Sveidqvist (Author of the bundled 'mermaid' JavaScript library) [copyright holder]
-  \item Mermaid contributors (Bundled 'mermaid' JavaScript library, see inst/COPYRIGHTS) [copyright holder]
-}
-
 }
 \keyword{internal}

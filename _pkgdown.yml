@@ -13,6 +13,7 @@ reference:
       - tn_view
       - tn_report
       - tn_mermaid
+      - tn_download_mermaid
   - title: Extend
     contents:
       - tn_register

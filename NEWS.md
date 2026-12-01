@@ -11,6 +11,6 @@
 * Output previews for 'ggplot2' plots, tables ('modelsummary'/'tinytable',
   'gt', 'kableExtra', 'flextable', 'huxtable'), base R graphics, files
   written to disk and console output.
-* `tn_view()`, `tn_report()` and `tn_mermaid()` render graphs. Mermaid 11.16.1
-  is bundled so that diagrams work offline.
+* `tn_view()`, `tn_report()` and `tn_mermaid()` render graphs. 
+* Mermaid is loaded from the jsDelivr CDN; tn_download_mermaid() stores a local copy for offline use and self-contained reports
 * `tn_register()` and the `tidynodes.handlers` option extend the package.

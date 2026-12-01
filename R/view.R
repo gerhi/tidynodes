@@ -5,23 +5,82 @@
   "mermaid.run();\n"
 )
 
-# Mermaid either inlined from the bundled copy (works offline, ~3.5 MB) or loaded
-# from a CDN (small file, needs internet).
-.mermaid_script <- function(mermaid_js) {
-  if (mermaid_js == "cdn") {
+# Mermaid version tidynodes was tested with (styling relies on its HTML labels).
+.mermaid_version <- "11.16.1"
+
+.mermaid_cache_file <- function() {
+  file.path(tools::R_user_dir("tidynodes", "cache"), "mermaid.min.js")
+}
+
+# Where Mermaid comes from: argument, option, downloaded copy, or the CDN.
+.mermaid_source <- function(mermaid_js = NULL) {
+  src <- mermaid_js %||% getOption("tidynodes.mermaid_js")
+  if (is.null(src)) {
+    cached <- .mermaid_cache_file()
+    src <- if (file.exists(cached)) cached else "cdn"
+  }
+  src
+}
+
+.mermaid_script <- function(src) {
+  if (identical(src, "cdn")) {
     return(paste0(
       "<script type='module'>\n",
-      "import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';\n",
+      "import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@", .mermaid_version,
+      "/dist/mermaid.esm.min.mjs';\n",
       .mermaid_init, "</script>\n"))
   }
-  path <- system.file("js", "mermaid.min.js", package = "tidynodes")
-  if (!nzchar(path)) stop("Bundled mermaid.min.js not found; use mermaid_js = \"cdn\".")
-  js <- readChar(path, file.size(path), useBytes = TRUE)
+  if (grepl("^https?://", src)) {
+    return(paste0("<script src='", src, "'></script>\n<script>\n", .mermaid_init,
+                  "</script>\n"))
+  }
+  if (!file.exists(src)) stop("Mermaid file not found: ", src, call. = FALSE)
+  js <- readChar(src, file.size(src), useBytes = TRUE)
   Encoding(js) <- "UTF-8"
+  if (grepl("</script", js, fixed = TRUE, useBytes = TRUE)) {
+    stop("The Mermaid file contains '</script' and cannot be embedded.", call. = FALSE)
+  }
   paste0("<script>", js, "</script>\n<script>\n", .mermaid_init, "</script>\n")
 }
 
-.html_page <- function(mmd, body = "", mermaid_js = "bundled", title = "tidynodes",
+#' Download Mermaid for offline use
+#'
+#' Diagrams are drawn by the 'Mermaid' JavaScript library. By default,
+#' [tn_view()] and [tn_report()] load it from the jsDelivr CDN, so viewing a
+#' diagram needs an internet connection. `tn_download_mermaid()` downloads the
+#' library once into the user cache directory. From then on, [tn_view()] and
+#' [tn_report()] embed this copy: diagrams also work offline and reports are
+#' self-contained files of about 3.5 MB.
+#'
+#' To go back to the CDN, delete the file (its path is returned) or set
+#' `options(tidynodes.mermaid_js = "cdn")`.
+#'
+#' @param version Mermaid version to download. `NULL` (default) uses the
+#'   version tidynodes was tested with.
+#' @param dir Directory to store the file in.
+#'
+#' @return The path of the downloaded file, invisibly.
+#' @seealso [tn_view()], [tn_report()]
+#' @examples
+#' if (interactive()) {
+#'   tn_download_mermaid()
+#' }
+#' @export
+tn_download_mermaid <- function(version = NULL,
+                                dir = tools::R_user_dir("tidynodes", "cache")) {
+  version <- version %||% .mermaid_version
+  url <- sprintf("https://cdn.jsdelivr.net/npm/mermaid@%s/dist/mermaid.min.js", version)
+  tmp <- tempfile(fileext = ".js")
+  on.exit(unlink(tmp))
+  utils::download.file(url, tmp, mode = "wb", quiet = TRUE)
+  dir.create(dir, recursive = TRUE, showWarnings = FALSE)
+  dest <- file.path(dir, "mermaid.min.js")
+  file.copy(tmp, dest, overwrite = TRUE)
+  message("Mermaid ", version, " saved to ", dest)
+  invisible(dest)
+}
+
+.html_page <- function(mmd, body = "", mermaid_js = NULL, title = "tidynodes",
                        header = "") {
   esc <- function(x) {
     gsub(">", "&gt;", gsub("<", "&lt;", gsub("&", "&amp;", x, fixed = TRUE),
@@ -34,7 +93,7 @@
     "pre{background:#f6f6f6;padding:8px;overflow:auto}img{max-width:100%}</style>\n",
     "</head><body>\n", header, "\n",
     "<pre class='mermaid'>", esc(unclass(mmd)), "</pre>\n", body, "\n",
-    .mermaid_script(mermaid_js),
+    .mermaid_script(.mermaid_source(mermaid_js)),
     "</body></html>\n")
 }
 
@@ -75,9 +134,11 @@
 #' when no viewer is available.
 #'
 #' @param graph A `tn_graph` object from [tn_graph()] or [tn_pipe()].
-#' @param mermaid_js Where the Mermaid library comes from: `"bundled"` (the copy
-#'   shipped with the package; works offline) or `"cdn"` (loaded from
-#'   jsdelivr; needs internet).
+#' @param mermaid_js Where the Mermaid library comes from. `NULL` (default):
+#'   the copy saved by [tn_download_mermaid()] if there is one, otherwise the
+#'   jsDelivr CDN (needs internet). Can also be `"cdn"`, the path of a local
+#'   `mermaid.min.js` file (embedded into the page) or the URL of one. The
+#'   default can be changed with `options(tidynodes.mermaid_js = ...)`.
 #' @param ... Passed to [tn_mermaid()], e.g. `direction = "TB"`.
 #'
 #' @return The path of the temporary HTML file, invisibly.
@@ -87,9 +148,8 @@
 #'   tn_view(tn_pipe(mtcars |> subset(mpg > 25) |> head(3), execute = TRUE))
 #' }
 #' @export
-tn_view <- function(graph, mermaid_js = c("bundled", "cdn"), ...) {
+tn_view <- function(graph, mermaid_js = NULL, ...) {
   stopifnot(inherits(graph, "tn_graph"))
-  mermaid_js <- match.arg(mermaid_js)
   f <- tempfile(fileext = ".html")
   .write_html(.html_page(tn_mermaid(graph, ...), mermaid_js = mermaid_js), f)
   viewer <- getOption("viewer", utils::browseURL)
@@ -107,8 +167,10 @@ tn_view <- function(graph, mermaid_js = c("bundled", "cdn"), ...) {
 #' @param graph A `tn_graph` object from [tn_graph()] or [tn_pipe()].
 #' @param file Path of the HTML file to write.
 #' @param open Open the report in the browser afterwards.
-#' @param mermaid_js `"bundled"` makes the file self-contained (about 3.5 MB,
-#'   works offline); `"cdn"` keeps it small but needs internet to display.
+#' @param mermaid_js Where the Mermaid library comes from; see [tn_view()]. With
+#'   a local copy (see [tn_download_mermaid()]) the report is self-contained
+#'   (about 3.5 MB) and works offline; with `"cdn"` it is small but needs
+#'   internet to display.
 #' @param title Title of the HTML page.
 #' @param ... Passed to [tn_mermaid()].
 #'
@@ -119,10 +181,9 @@ tn_view <- function(graph, mermaid_js = c("bundled", "cdn"), ...) {
 #' out <- tn_report(g, tempfile(fileext = ".html"), open = FALSE, mermaid_js = "cdn")
 #' file.exists(out)
 #' @export
-tn_report <- function(graph, file, open = interactive(), mermaid_js = c("bundled", "cdn"),
+tn_report <- function(graph, file, open = interactive(), mermaid_js = NULL,
                       title = "tidynodes report", ...) {
   stopifnot(inherits(graph, "tn_graph"))
-  mermaid_js <- match.arg(mermaid_js)
   n <- graph$nodes
   errs <- n[n$status == "r", , drop = FALSE]
   body <- character(0)

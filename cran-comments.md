@@ -19,19 +19,13 @@ This is a new release.
 * win-builder: R-devel
 * mac-builder: R-release
 
-## Bundled JavaScript
+## JavaScript
 
-The package bundles the 'mermaid' JavaScript library (MIT licence) to draw
-diagrams offline:
-
-* `inst/js/mermaid.min.js` is the minified build that is installed.
-* `tools/js-src/mermaid.js` is the readable build of the same release; it is
-  part of the source package only. `tools/js-src/README.md` gives the
-  upstream source and how to update.
-* All libraries contained in the bundle, with their licences (MIT, ISC,
-  BSD-3-Clause, Apache-2.0, MPL-2.0/Apache-2.0, Unlicense), are listed in
-  `inst/COPYRIGHTS`; their licence texts are in `inst/js/licenses/`. The
-  copyright holders of mermaid are listed in `Authors@R`.
+The package does not bundle any JavaScript. Diagrams are drawn by the
+'mermaid' library, which the generated HTML pages load from the jsDelivr CDN.
+For offline use, users can call `tn_download_mermaid()`, which downloads the
+library on request into `tools::R_user_dir("tidynodes", "cache")`. Nothing is
+downloaded in examples, tests or vignettes.
 
 ## Other notes
 

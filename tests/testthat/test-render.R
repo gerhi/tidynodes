@@ -32,11 +32,26 @@ test_that("reports are written with a section per output", {
   expect_match(html, "id='out-n3'", fixed = TRUE)
 })
 
-test_that("the bundled mermaid library is shipped and inlined", {
-  expect_true(nzchar(system.file("js", "mermaid.min.js", package = "tidynodes")))
+test_that("a local Mermaid file is embedded, otherwise the CDN is used", {
   g <- tn_pipe(mtcars |> head(3))
+  js <- tempfile(fileext = ".js")
   f <- tempfile(fileext = ".html")
-  on.exit(unlink(f))
-  tn_report(g, f, open = FALSE)
-  expect_gt(file.size(f), 1e6)
+  on.exit(unlink(c(js, f)))
+  writeLines("/* fake mermaid */", js)
+
+  tn_report(g, f, open = FALSE, mermaid_js = js)
+  html <- paste(readLines(f, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+  expect_match(html, "fake mermaid", fixed = TRUE)
+
+  tn_report(g, f, open = FALSE, mermaid_js = "cdn")
+  html <- paste(readLines(f, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+  expect_match(html, "cdn.jsdelivr.net/npm/mermaid@", fixed = TRUE)
+  expect_false(grepl("fake mermaid", html, fixed = TRUE))
+})
+
+test_that("a missing local Mermaid file gives a clear error", {
+  g <- tn_pipe(mtcars |> head(3))
+  expect_error(tn_report(g, tempfile(fileext = ".html"), open = FALSE,
+                         mermaid_js = file.path(tempdir(), "no-such-file.js")),
+               "not found")
 })

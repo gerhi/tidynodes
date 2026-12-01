@@ -2,11 +2,7 @@ Package: tidynodes
 Title: Node-Based Workflow Diagrams for Tidy R Code
 Version: 0.1.0.9000
 Authors@R: c(
-    person("Gerrit", "Hirschfeld", , "gerrit@gerrithirschfeld.de", role = c("aut", "cre")),
-    person("Knut", "Sveidqvist", role = "cph",
-           comment = "Author of the bundled 'mermaid' JavaScript library"),
-    person("Mermaid contributors", role = "cph",
-           comment = "Bundled 'mermaid' JavaScript library, see inst/COPYRIGHTS")
+    person("Gerrit", "Hirschfeld", , "gerrit@gerrithirschfeld.de", role = c("aut", "cre"))
   )
 Description: Turns 'dplyr' and 'tidyr' pipelines and whole R scripts into
     node-based workflow diagrams in the style of 'KNIME', rendered with
@@ -16,8 +12,6 @@ Description: Turns 'dplyr' and 'tidyr' pipelines and whole R scripts into
     written to disk and console output. Special '#@' comments in a script are
     rendered as captions of the outputs, in the diagram and in the console.
 License: MIT + file LICENSE
-Copyright: See inst/COPYRIGHTS for the bundled 'mermaid' JavaScript library
-    and the libraries it contains.
 URL: https://github.com/gerhi/tidynodes, https://gerhi.github.io/tidynodes/
 BugReports: https://github.com/gerhi/tidynodes/issues
 Depends:

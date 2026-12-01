@@ -2,6 +2,7 @@
 
 S3method(print,tn_graph)
 S3method(print,tn_mermaid)
+export(tn_download_mermaid)
 export(tn_graph)
 export(tn_handlers)
 export(tn_mermaid)

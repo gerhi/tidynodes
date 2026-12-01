@@ -8,7 +8,7 @@ tn_report(
   graph,
   file,
   open = interactive(),
-  mermaid_js = c("bundled", "cdn"),
+  mermaid_js = NULL,
   title = "tidynodes report",
   ...
 )
@@ -20,8 +20,10 @@ tn_report(
 
 \item{open}{Open the report in the browser afterwards.}
 
-\item{mermaid_js}{\code{"bundled"} makes the file self-contained (about 3.5 MB,
-works offline); \code{"cdn"} keeps it small but needs internet to display.}
+\item{mermaid_js}{Where the Mermaid library comes from; see \code{\link[=tn_view]{tn_view()}}. With
+a local copy (see \code{\link[=tn_download_mermaid]{tn_download_mermaid()}}) the report is self-contained
+(about 3.5 MB) and works offline; with \code{"cdn"} it is small but needs
+internet to display.}
 
 \item{title}{Title of the HTML page.}
 
